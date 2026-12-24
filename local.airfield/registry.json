@@ -1,0 +1,60 @@
+{
+  "assets": [
+    {
+      "id": "local.airfield:albatrossTrim",
+      "name": "Albatross fan collars",
+      "bbox": [
+        17,
+        6,
+        18
+      ],
+      "worlds": [
+        "units-friendly"
+      ],
+      "glb": "models/albatross.glb",
+      "placeholder": false
+    },
+    {
+      "id": "local.airfield:muleTrim",
+      "name": "Mule load winches",
+      "bbox": [
+        19,
+        7,
+        14
+      ],
+      "worlds": [
+        "units-friendly"
+      ],
+      "glb": "models/mule.glb",
+      "placeholder": false
+    },
+    {
+      "id": "local.airfield:kestrelTrim",
+      "name": "Kestrel flight sensors",
+      "bbox": [
+        10,
+        4,
+        10
+      ],
+      "worlds": [
+        "units-friendly"
+      ],
+      "glb": "models/kestrel.glb",
+      "placeholder": false
+    },
+    {
+      "id": "local.airfield:warehouseTrim",
+      "name": "Bulk Warehouse plant",
+      "bbox": [
+        26,
+        10,
+        24
+      ],
+      "worlds": [
+        "fob"
+      ],
+      "glb": "models/warehouse.glb",
+      "placeholder": false
+    }
+  ]
+}

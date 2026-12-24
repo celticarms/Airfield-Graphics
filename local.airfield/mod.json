@@ -1,0 +1,11 @@
+{
+  "id": "local.airfield",
+  "name": "Airfield Graphics",
+  "author": "celticarms",
+  "version": "0.1.1",
+  "description": "Detailed flight hardware, running lights and new paintwork for the Mule and Kestrel. With Port Freight, adds Albatross and Bulk Warehouse details. Requires Run Code on Steam build 27638004.",
+  "api": 2,
+  "optionalDeps": ["local.freight"],
+  "requires": {"api": 2, "caps": ["api:registerSystem", "hook:shipTabs", "table:CRAFT"]},
+  "script": "main.js"
+}
