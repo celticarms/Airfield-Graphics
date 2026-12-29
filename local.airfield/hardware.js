@@ -13,18 +13,18 @@ function glows(T){
   const ctx=c.getContext('2d'),gradient=ctx.createRadialGradient(32,32,0,32,32,32)
   for(const [r,a] of [[0,.98],[.12,.59],[.3,.22],[.61,.072],[1,0]])gradient.addColorStop(r,'rgba(255,255,255,'+a+')')
   ctx.fillStyle=gradient;ctx.fillRect(0,0,64,64)
-  const texture=new T.k(c),cache=new Map()
+  const texture=new T.CanvasTexture(c),cache=new Map()
   function lens(color){
-    if(!cache.has(color))cache.set(color,new T.aP({map:texture,color,opacity:.86,transparent:true,blending:2,depthWrite:false,toneMapped:false}))
+    if(!cache.has(color))cache.set(color,new T.SpriteMaterial({map:texture,color,opacity:.86,transparent:true,blending:2,depthWrite:false,toneMapped:false}))
     return cache.get(color)
   }
   return kind=>{
-    const group=new T.J()
+    const group=new T.Group()
     group.name='local.airfield:lamps'
     for(const [x,y,z,size] of lampPoints[kind])for(const s of [-1,1]){
       const color=kind==='warehouse'?(x>11?0xffd295:0xff492d):
         (z<5.4&&x>4?0xb2f6ff:s>0?0x4cffaa:0xff342a)
-      const obj=new T.aO(lens(color))
+      const obj=new T.Sprite(lens(color))
       obj.position.set(x,y,z*s);obj.scale.setScalar(size)
       obj.raycast=()=>{}
       group.add(obj)
@@ -47,7 +47,7 @@ export async function prepare(api,T,core,loader){
     template.name=token
     template.traverse(o=>{
       if(!o.isMesh)return
-      if(o.material.name==='Airfield optics')o.material=new T.w({vertexColors:true,toneMapped:false})
+      if(o.material.name==='Airfield optics')o.material=new T.MeshBasicMaterial({vertexColors:true,toneMapped:false})
       else {o.castShadow=true;o.receiveShadow=true}
     })
     const halo=lamps(kind)
@@ -75,7 +75,7 @@ export async function prepare(api,T,core,loader){
         const builder=new core.Builder(id)
         core.recipe(id).build(builder)
         const {geometry}=builder.bake()
-        const map=new T.k(builder.cv)
+        const map=new T.CanvasTexture(builder.cv)
         map.colorSpace=source.colorSpace
         map.magFilter=source.magFilter
         map.minFilter=source.minFilter
@@ -91,12 +91,12 @@ export async function prepare(api,T,core,loader){
     // Use the installed meshes. The original hull always comes from the game.
     if(freight&&globalThis.__sys?.get('mod:local.freight:fittings')){
       const trim=await load(new URL('../local.freight/models/'+kind+'.glb',api.url))
-      const ray=new T.a6()
+      const ray=new T.Raycaster()
       model.updateMatrixWorld(true)
       for(const mount of [...trim.children]){
         const axis=/^(Rib|Locker|Cheek)/.test(mount.name)?'z':'y'
         const start=mount.position.clone(),sign=axis==='y'?1:Math.sign(start.z)
-        const dir=new T.V()
+        const dir=new T.Vector3()
         start[axis]=35*sign;dir[axis]=-sign
         ray.set(start,dir)
         const contact=ray.intersectObject(model,true)[0]
@@ -104,7 +104,7 @@ export async function prepare(api,T,core,loader){
         else mount.position[axis]=contact.point[axis]
       }
       trim.name='local.freight:fittings'
-      const group=new T.J();group.add(model,trim);return group
+      const group=new T.Group();group.add(model,trim);return group
     }
     return model
   }

@@ -5,21 +5,22 @@ import {hangar,levels} from './hangar.js'
 // change even when the Three.js package and model files remain identical.
 export default async function setup(api){
   const path=new URL('./assets/',document.baseURI).href
-  const url=path+'boot-CrqmEBoS.js'
+  const url=path+'boot-CV1g4MUk.js'
   const loaded=performance.getEntriesByName(url).length ||
     [...document.querySelectorAll('link[rel="modulepreload"],script[src]')].some(el=>(el.src||el.href)===url)
   if(!loaded){
-    api.warn('Airfield Graphics requires Steam build 27638004. Graphics disabled.')
+    api.warn('Airfield Graphics requires Steam build 27744807. Graphics disabled.')
     return
   }
   let T,core,assets
   try{
     const [game,three,{GLTFLoader}]=await Promise.all([
-      import(url),import(path+'three-DNGhLaq4.js'),import(path+'GLTFLoader-Ds4xwL3n.js')
+      import(url),import(path+'three-BqrrMk75.js'),import(path+'GLTFLoader-CmijxN9h.js')
     ])
-    T=three
-    core={preload:game.o,prop:game.u,Builder:game.Bo,recipe:game.D5,dialog:game.X1}
-    if(!game.yK?.heavyLander || game.yK!==api.getTable('CRAFT') ||
+    // Resolve the full Three.js namespace, never the shifting single-letter class exports.
+    T=Object.values(three).find(ns=>ns?.CanvasTexture&&ns?.MeshStandardMaterial&&ns?.WebGLRenderer)
+    core={preload:game.o,prop:game.u,Builder:game.Ei,recipe:game.Gf,dialog:game.$6}
+    if(!T || !game.Bo?.heavyLander || game.Bo!==api.getTable('CRAFT') ||
        !Object.values(core).every(fn=>typeof fn==='function'))throw Error('Incompatible game renderer')
     assets=await prepare(api,T,core,new GLTFLoader())
   }catch(err){

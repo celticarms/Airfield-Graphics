@@ -1,6 +1,6 @@
-# Airfield Graphics 0.1.1
+# Airfield Graphics 0.1.2
 
-A local graphics preview for DROPNAUTS on Steam build 27638004. It adds original Blender fittings, running lights, hull paint, panel seams and reflective windows to the existing aircraft. Port Freight 0.8.2 adds two more subjects to the viewer.
+A local graphics preview for DROPNAUTS on Steam build 27744807. It adds original Blender fittings, running lights, hull paint, panel seams and reflective windows to the existing aircraft. Port Freight adds two more subjects to the viewer.
 
 | Model | Look for |
 | --- | --- |
@@ -12,7 +12,7 @@ A local graphics preview for DROPNAUTS on Steam build 27638004. It adds original
 ## Try it
 
 1. Choose **Mods → Open mods folder**, then close the game. Extract the ZIP there so that the manifest is at `local.airfield/mod.json`.
-2. For all four models, enable **Port Freight 0.8.2** first. Enable **Airfield Graphics** after it, allow **Run Code** for the enabled mods and choose **Reload mods**. The Mule and Kestrel are available without Port Freight.
+2. For all four models, enable **Port Freight** first. Enable **Airfield Graphics** after it, allow **Run Code** for the enabled mods and choose **Reload mods**. The Mule and Kestrel are available without Port Freight.
 3. On the megaship, open **Trade → Graphics**. Choose a model. Drag or use the arrow keys to rotate and scroll to zoom. **Compare** shows identical angles, **Full view** fills the window and **Night** changes the lighting in the viewer.
 4. Choose a quality level. **Original** restores the original finish and hides this mod’s fittings. **Enhanced** adds paintwork, detail meshes and marker lights. **Ultra** also adds reflected light and lamp halos. **Alt+G** cycles levels in a tactical scene. Quality starts at Ultra on a fresh launch.
 

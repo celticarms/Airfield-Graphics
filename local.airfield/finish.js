@@ -85,7 +85,7 @@ const styles={'Armoured glass':'GLASS','Sensor crystal':'GLASS','Porcelain ename
 export function coated(T,base,kind,quality){
   if(!base||base.transparent||base.isShaderMaterial||(!base.isMeshLambertMaterial&&!base.isMeshStandardMaterial))return base
   const role=kind==='albatross'?styles[base.name]||'METAL':kind.toUpperCase()
-  const mat=base.isMeshStandardMaterial?base.clone():new T.K({
+  const mat=base.isMeshStandardMaterial?base.clone():new T.MeshStandardMaterial({
     map:base.map,color:base.color,vertexColors:base.vertexColors,side:base.side,
     alphaTest:base.alphaTest,flatShading:base.flatShading,fog:base.fog,metalness:.16,roughness:.43
   })

@@ -97,15 +97,15 @@ export function hangar(api,T,core,assets,gear,change){
   function attach(body){
     host=body;stage=body.querySelector('[data-caption]')
     try{
-      renderer=new T.aF({antialias:true,alpha:true,preserveDrawingBuffer:true})
+      renderer=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true})
       canvas=renderer.domElement
       canvas.style.cssText='width:100%;height:100%;display:block;cursor:grab;touch-action:none'
       canvas.tabIndex=0;canvas.setAttribute('aria-label','Drag to rotate, use arrow keys or scroll to zoom')
       body.querySelector('[data-render]').appendChild(canvas)
-      scene=new T.aC();cam=new T.aH(-1,1,1,-1,.1,180)
-      key=new T.aB(0xffedcc,2.21);key.position.set(11,18,7)
-      fill=new T.aA(0xdeecff,0x91a7b9,1.63)
-      edge=new T.aB(0x96dafe,2.04);edge.position.set(-12,9,-8)
+      scene=new T.Scene();cam=new T.OrthographicCamera(-1,1,1,-1,.1,180)
+      key=new T.DirectionalLight(0xffedcc,2.21);key.position.set(11,18,7)
+      fill=new T.HemisphereLight(0xdeecff,0x91a7b9,1.63)
+      edge=new T.DirectionalLight(0x96dafe,2.04);edge.position.set(-12,9,-8)
       scene.add(key,fill,edge)
       canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,yaw,tilt]}
       canvas.onpointermove=e=>{
